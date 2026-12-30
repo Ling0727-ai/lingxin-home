@@ -1,0 +1,13 @@
+name = "lingxin-home"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "force-trailing-slash"
+not_found_handling = "none"
+
+[[routes]]
+pattern = "lingxin.org"
+custom_domain = true

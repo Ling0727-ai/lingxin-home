@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lingxin｜个人主页 · QualityScaler-Go 与开源项目</title>
+    <meta
+      name="description"
+      content="lingxin (Ling0727-ai) 的个人主页。构建本地 AI 应用、Agent 插件与轻量开发工具：QualityScaler-Go（Steam 已上架 / Hugging Face 模型权重）、Laya-Go-Launcher、spw-ramstream、wordrec 等开源项目。"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://lingxin.org/" />
+    <meta property="og:title" content="lingxin｜个人主页 · QualityScaler-Go 与开源项目" />
+    <meta
+      property="og:description"
+      content="Building local AI apps, agent plugins, and cozy dev utilities. QualityScaler-Go 官网、Steam 正式版、Hugging Face 模型仓库与 GitHub 开源项目。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lingxin.org/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="lingxin｜个人主页" />
+    <meta
+      name="twitter:description"
+      content="QualityScaler-Go、Laya-Go-Launcher、spw-ramstream、wordrec 与跨平台 Agent 插件套件。"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "lingxin",
+        "alternateName": "Ling0727-ai",
+        "url": "https://lingxin.org/",
+        "sameAs": [
+          "https://github.com/Ling0727-ai",
+          "https://huggingface.co/lingxin07",
+          "https://store.steampowered.com/app/5614770/QualityScalerGo/",
+          "https://qualityscaler-go.lingxin.org/"
+        ],
+        "description": "Building local AI apps, agent plugins, and cozy dev utilities."
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --surface: #121722;
+        --surface-hover: #171e2c;
+        --border: rgba(148, 163, 184, 0.16);
+        --border-strong: rgba(59, 130, 246, 0.45);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --badge-bg: rgba(148, 163, 184, 0.12);
+        --steam: #66c0f4;
+        --hf: #facc15;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f6f8fb;
+          --surface: #ffffff;
+          --surface-hover: #f8fafc;
+          --border: rgba(15, 23, 42, 0.1);
+          --border-strong: rgba(37, 99, 235, 0.35);
+          --text: #0f172a;
+          --muted: #475569;
+          --accent: #2563eb;
+          --accent-soft: rgba(37, 99, 235, 0.08);
+          --badge-bg: rgba(15, 23, 42, 0.06);
+          --steam: #1d4ed8;
+          --hf: #b45309;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: light dark;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 420px at 15% -10%, var(--accent-soft), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        width: min(960px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 56px 0 72px;
+      }
+
+      header {
+        margin-bottom: 44px;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .subtitle {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 68ch;
+      }
+
+      .quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 500;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      }
+
+      .btn:hover {
+        text-decoration: none;
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent);
+        filter: brightness(1.08);
+        color: #ffffff;
+      }
+
+      section {
+        margin-bottom: 44px;
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        font-size: 1.25rem;
+        letter-spacing: -0.01em;
+      }
+
+      .spotlight {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        padding: 24px;
+      }
+
+      .spotlight-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .spotlight h3 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        color: var(--muted);
+      }
+
+      .pill-steam {
+        color: var(--steam);
+        background: var(--accent-soft);
+      }
+
+      .pill-hf {
+        color: var(--hf);
+      }
+
+      .spotlight p {
+        margin: 0 0 16px;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px 18px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .card:hover {
+        text-decoration: none;
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
+      }
+
+      .card-title {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--text);
+      }
+
+      .card-desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .card-meta {
+        margin-top: auto;
+        padding-top: 6px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      footer {
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <div class="tag">lingxin · Ling0727-ai</div>
+        <h1>Hi, I'm lingxin ฅ^•ﻌ•^ฅ</h1>
+        <p class="subtitle">
+          Building local AI apps, agent plugins, and cozy dev utilities.
+          折腾 Go / Python / TypeScript / AI 工具链，偏好轻量、本地化、开箱即用的工具。
+        </p>
+        <nav class="quick-links" aria-label="Primary links">
+          <a class="btn btn-primary" href="https://qualityscaler-go.lingxin.org/">QualityScaler-Go 官网</a>
+          <a class="btn" href="https://store.steampowered.com/app/5614770/QualityScalerGo/">Steam 正式版</a>
+          <a class="btn" href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Hugging Face 模型</a>
+          <a class="btn" href="https://github.com/Ling0727-ai">GitHub 主页</a>
+        </nav>
+      </header>
+
+      <section aria-labelledby="featured-app">
+        <h2 id="featured-app">主推项目</h2>
+        <article class="spotlight">
+          <div class="spotlight-head">
+            <h3>QualityScaler-Go</h3>
+            <div class="badges">
+              <span class="pill pill-steam">Steam 已上架</span>
+              <span class="pill pill-hf">HF 模型仓库</span>
+              <span class="pill">Windows 本地 AI</span>
+            </div>
+          </div>
+          <p>
+            Windows 本地 AI 图片放大与视频超分软件，支持 Real-ESRGAN / BSRGAN / Real-CUGAN、人脸修复、降噪、去模糊与批量处理，
+            提供 ONNX CPU / CUDA / DirectML 与 TensorRT 加速版本。Steam 正式版处理结果无盲水印，GitHub Releases 提供免费试用版。
+          </p>
+          <div class="quick-links">
+            <a class="btn btn-primary" href="https://qualityscaler-go.lingxin.org/">中文官网</a>
+            <a class="btn" href="https://qualityscaler-go.lingxin.org/en/">English</a>
+            <a class="btn" href="https://qualityscaler-go.lingxin.org/doc/">用户手册</a>
+            <a class="btn" href="https://store.steampowered.com/app/5614770/QualityScalerGo/">在 Steam 查看</a>
+            <a class="btn" href="https://huggingface.co/lingxin07/QualityScaler-Go_models">模型权重 (Hugging Face)</a>
+            <a class="btn" href="https://github.com/Ling0727-ai/qs-go-website/releases/">免费试用版下载</a>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="projects">
+        <h2 id="projects">开源项目</h2>
+        <div class="grid">
+          <a class="card" href="https://github.com/Ling0727-ai/Laya-Go-Launcher">
+            <span class="card-title">Laya-Go-Launcher</span>
+            <p class="card-desc">本地决策模型推理服务启动器，为 Agent 插件提供快速的结构化判断能力。</p>
+            <span class="card-meta">Go · GitHub</span>
+          </a>
+          <a class="card" href="https://github.com/Ling0727-ai/spw-ramstream">
+            <span class="card-title">spw-ramstream</span>
+            <p class="card-desc">Salt Player for Windows 的 WebDAV / SMB / HTTP(S) 流式播放插件，内置分块 LRU 内存缓存。</p>
+            <span class="card-meta">Salt RAMStream · GitHub</span>
+          </a>
+          <a class="card" href="https://github.com/Ling0727-ai/wordrec">
+            <span class="card-title">wordrec (词迹)</span>
+            <p class="card-desc">轻量背单词平台，Go Gin + SQLite + React TypeScript。</p>
+            <span class="card-meta">Go / TS · GitHub</span>
+          </a>
+          <a class="card" href="https://github.com/Ling0727-ai/typora-obsidian-callouts">
+            <span class="card-title">typora-obsidian-callouts</span>
+            <p class="card-desc">把 Obsidian 风格的 Callouts 语法与渲染带进 Typora。</p>
+            <span class="card-meta">Typora Plugin · GitHub</span>
+          </a>
+          <a class="card" href="https://github.com/Ling0727-ai/typora-canvas">
+            <span class="card-title">typora-canvas</span>
+            <p class="card-desc">把 Obsidian 风格的画布体验带进 Typora。</p>
+            <span class="card-meta">Typora Plugin · GitHub</span>
+          </a>
+          <a class="card" href="https://github.com/Ling0727-ai/dsh-bongo-whale">
+            <span class="card-title">dsh-bongo-whale</span>
+            <p class="card-desc">DeepSeek-Harness 生态下的小插件。</p>
+            <span class="card-meta">TypeScript · GitHub</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="agent-plugins">
+        <h2 id="agent-plugins">Agent 插件套件</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>能力</th>
+                <th>Antigravity</th>
+                <th>Codex</th>
+                <th>DeepSeek-Harness</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>IDE Bridge</td>
+                <td><a href="https://github.com/Ling0727-ai/agy-ide-bridge">agy-ide-bridge</a></td>
+                <td><a href="https://github.com/Ling0727-ai/codex-ide-bridge">codex-ide-bridge</a></td>
+                <td><a href="https://github.com/Ling0727-ai/DSH-IDE-Bridge">DSH-IDE-Bridge</a></td>
+              </tr>
+              <tr>
+                <td>RTK Hooks</td>
+                <td><a href="https://github.com/Ling0727-ai/agy-rtk-hooks">agy-rtk-hooks</a></td>
+                <td><a href="https://github.com/Ling0727-ai/codex-rtk-hooks">codex-rtk-hooks</a></td>
+                <td><a href="https://github.com/Ling0727-ai/dsh-plugin-rtk-hooks">dsh-plugin-rtk-hooks</a></td>
+              </tr>
+              <tr>
+                <td>GeoGebra Pic</td>
+                <td><a href="https://github.com/Ling0727-ai/agy-geogebra-pic">agy-geogebra-pic</a></td>
+                <td><a href="https://github.com/Ling0727-ai/codex-geogebra-pic">codex-geogebra-pic</a></td>
+                <td><a href="https://github.com/Ling0727-ai/plugin-geogebra-pic">plugin-geogebra-pic</a></td>
+              </tr>
+              <tr>
+                <td>Falstad Circuit</td>
+                <td><a href="https://github.com/Ling0727-ai/agy-falstad-circuit">agy-falstad-circuit</a></td>
+                <td><a href="https://github.com/Ling0727-ai/codex-falstad-circuit">codex-falstad-circuit</a></td>
+                <td><a href="https://github.com/Ling0727-ai/falstad-circuit">falstad-circuit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <span>写点能跑的工具，顺便摸会儿鱼 (=^･ω･^=)</span>
+        <nav aria-label="Footer links">
+          <a href="https://qualityscaler-go.lingxin.org/">QualityScaler-Go</a>
+          <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Hugging Face</a>
+          <a href="https://github.com/Ling0727-ai">GitHub</a>
+          <a href="https://store.steampowered.com/app/5614770/QualityScalerGo/">Steam</a>
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>
